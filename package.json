@@ -1,0 +1,59 @@
+{
+  "name": "time-tracker-qbo",
+  "version": "1.0.0",
+  "description": "Local-first desktop time logger that exports QuickBooks-friendly weekly CSV files",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "mcp": "node mcp-server.js",
+    "test": "node --test",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win"
+  },
+  "author": "Rain / Rainbowcastle25",
+  "license": "MIT",
+  "homepage": "https://github.com/Rainbowcastle25/time-tracker-qbo-open-source#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rainbowcastle25/time-tracker-qbo-open-source.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Rainbowcastle25/time-tracker-qbo-open-source/issues"
+  },
+  "build": {
+    "appId": "com.local.time-tracker-qbo",
+    "productName": "Time Tracker",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "index.html",
+      "quickbooks-jobs.js",
+      "time-utils.js",
+      "csv-utils.js",
+      "state-utils.js",
+      "assets/time-tracker-icon-v2.ico",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/time-tracker-icon-v2.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^42.3.2",
+    "electron-builder": "^26.8.1"
+  }
+}
